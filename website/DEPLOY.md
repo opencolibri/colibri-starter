@@ -50,10 +50,11 @@ In the repository settings, **Settings → Pages → Build and deployment → So
 ### Custom domain
 
 The site is served at the root of the `starter.opencolibri.org` custom domain, set in **Settings → Pages → Custom
-domain** (with **Enforce HTTPS**). A deployment through `actions/deploy-pages` ignores any `public/CNAME` file, so the
-domain lives in that setting only. The DNS zone of `opencolibri.org` points `starter` (`CNAME`) to
-`opencolibri.github.io.`, and the domain is verified in the organization settings (**Settings → Pages**), so no other
-account can claim it.
+domain**. A deployment through `actions/deploy-pages` ignores any `public/CNAME` file, so the domain lives in that
+setting only. The DNS zone of `opencolibri.org` points `starter` (`CNAME`) to `hosted.redirection.io.`: redirection.io
+serves HTTPS and relays the requests to GitHub Pages, which picks the repository from the custom domain. GitHub
+therefore issues no certificate and **Enforce HTTPS** stays off. The domain is verified in the organization settings
+(**Settings → Pages**), so no other account can claim it.
 
 GitHub redirects the former project site URLs (`https://opencolibri.github.io/starter/…`) to the custom domain, path
 included.
