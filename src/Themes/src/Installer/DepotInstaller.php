@@ -27,7 +27,7 @@ final class DepotInstaller implements InstallerInterface
 
     public function description(): ?string
     {
-        return 'https://github.com/opencolibri/colibri-starter/blob/main/docs/themes/depot.md';
+        return 'https://github.com/opencolibri/starter/blob/main/docs/themes/depot.md';
     }
 
     public function __invoke(App $app): void

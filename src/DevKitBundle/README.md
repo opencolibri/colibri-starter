@@ -7,7 +7,7 @@ card shows the plan of `castor dev-kit:apply`, with the cost of each step, and *
 (`opencolibri/starter-sales-kit-bundle`) and kept apart on purpose: the sales kit spins up quick demos, the dev-kit
 builds the final project.
 
-Developed in the [colibri-starter](https://github.com/opencolibri/colibri-starter) monorepo (`src/DevKitBundle`), split
+Developed in the [starter](https://github.com/opencolibri/starter) monorepo (`src/DevKitBundle`), split
 into the read-only [opencolibri/starter-dev-kit-bundle](https://github.com/opencolibri/starter-dev-kit-bundle)
 repository. See the [dev-kit section of the documentation](https://starter.opencolibri.org/docs/dev-kit/).
 

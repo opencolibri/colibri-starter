@@ -27,7 +27,7 @@ final class RetroGamingInstaller implements InstallerInterface
 
     public function description(): ?string
     {
-        return 'https://github.com/opencolibri/colibri-starter/blob/main/docs/themes/retro_gaming.md';
+        return 'https://github.com/opencolibri/starter/blob/main/docs/themes/retro_gaming.md';
     }
 
     public function __invoke(App $app): void

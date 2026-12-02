@@ -1,6 +1,6 @@
 # Colibri Starter documentation
 
-The website of the [Colibri Starter](https://github.com/opencolibri/colibri-starter) documentation, built with
+The website of the [Colibri Starter](https://github.com/opencolibri/starter) documentation, built with
 [Astro Starlight](https://starlight.astro.build): [https://starter.opencolibri.org/docs/](https://starter.opencolibri.org/docs/).
 
 The pages are **not** in this folder: they live in the [`docs/`](../../docs) folder at the root of the repository, next
