@@ -6,12 +6,14 @@ name: Continuous Integration
         paths-ignore:
           - "*.md"
           - "docs/**"
+          - "website/**"
     pull_request:
         # sales-kit: the sales kit package is reviewed there, one pull request at a time, before going to main.
         branches: ["main", "sales-kit"]
         paths-ignore:
           - "*.md"
           - "docs/**"
+          - "website/**"
     schedule:
         - cron: "0 0 * * MON"
 

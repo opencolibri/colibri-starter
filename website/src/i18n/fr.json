@@ -1,0 +1,159 @@
+{
+  "locale": {
+    "label": "Français",
+    "hreflang": "fr",
+    "match": ["fr"]
+  },
+  "meta": {
+    "title": "Colibri Starter · Votre boutique e-commerce souveraine, prête en quelques jours",
+    "description": "Colibri Starter est un outil en ligne de commande qui crée votre boutique e-commerce complète en une seule commande. Hébergement libre, sans commission sur vos ventes."
+  },
+  "lang": {
+    "label": "Langue",
+    "en": "EN",
+    "fr": "FR",
+    "ro": "RO",
+    "de": "DE",
+    "es": "ES"
+  },
+  "redirect": {
+    "title": "Redirection…",
+    "manual": "Choisir une langue :"
+  },
+  "announce": {
+    "tag": "Nouveau",
+    "textHtml": "Contributeurs : rejoignez-nous, Colibri Starter se construit ensemble.",
+    "byline": "Un projet OpenColibri"
+  },
+  "nav": {
+    "why": "Pourquoi Colibri Starter",
+    "sovereignty": "Souveraineté",
+    "developers": "Développeurs",
+    "salesKit": "Kit commercial",
+    "devKit": "Dev-kit",
+    "github": "GitHub ↗",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Votre boutique e‑commerce souveraine, prête en quelques jours.",
+    "leadHtml": "Colibri Starter est un outil en ligne de commande qui crée votre boutique e‑commerce complète, prête à être adaptée par votre équipe ou un partenaire. Vous l'hébergez où vous voulez, <strong>sans commission sur vos ventes</strong>.",
+    "alt": "Exemple de boutique Sylius : page produit"
+  },
+  "own": {
+    "title": "Pourquoi sortir d'une solution par abonnement",
+    "intro": "Sur une solution par abonnement, vous payez chaque mois, souvent une commission sur vos ventes, et vos données restent chez l'éditeur. Avec Colibri Starter, votre boutique et vos données sont chez vous.",
+    "rentTitle": "Solution par abonnement",
+    "rentItems": [
+      "L'abonnement augmente avec votre chiffre d'affaires",
+      "Des frais de transaction et des applications payantes au mois",
+      "Un export de vos données limité à ce que l'éditeur autorise",
+      "Les évolutions dépendent de l'éditeur"
+    ],
+    "ownTitle": "Colibri Starter",
+    "ownItems": [
+      "Pas d'abonnement à la plateforme, pas de commission sur les ventes",
+      "Votre boutique et vos données vous appartiennent",
+      "Vous changez de partenaire, d'hébergeur ou de solution quand vous voulez",
+      "Vous ajustez les fonctionnalités à votre activité"
+    ]
+  },
+  "sovereignty": {
+    "title": "Une boutique souveraine",
+    "intro": "Vous décidez où vivent votre boutique et les données de vos clients.",
+    "options": [
+      {
+        "tag": "Vous avez votre infrastructure",
+        "title": "Chez vous",
+        "p": "Sur vos serveurs ou votre cloud, votre boutique rejoint le reste de votre système d'information."
+      },
+      {
+        "tag": "Vous êtes accompagné",
+        "title": "Profitez de conseils",
+        "p": "Votre partenaire recommande l'hébergement adapté à votre trafic, à votre budget et à vos contraintes."
+      }
+    ],
+    "promiseTitle": "Ce que vous gardez",
+    "promiseItems": [
+      "Vos données, sans dépendance à un éditeur",
+      "La liberté de changer d'hébergeur",
+      "Un hébergement en Europe, conforme au RGPD"
+    ]
+  },
+  "found": {
+    "leadHtml": "Colibri Starter est un ensemble de commandes Castor (<a href=\"https://castor.jolicode.com\" target=\"_blank\" rel=\"noopener\">mais qu'est-ce que Castor au fait ?</a>) autour d'un projet Sylius standard. Vous créez un projet, puis vous ajoutez ou retirez des fonctionnalités au fil des besoins. Votre projet reste standard : n'importe quelle équipe Symfony sait le reprendre.",
+    "dev": {
+      "title": "Vous êtes développeur ?"
+    },
+    "feats": [
+      {
+        "html": "<code>sylius:init</code> crée le projet : Docker, Sylius, base de données, assets, fixtures et tests."
+      },
+      {
+        "html": "<code>sylius:add</code> installe, configure et migre un plugin. <code>sylius:remove</code> le retire, configuration et migrations comprises."
+      },
+      {
+        "html": "<code>sylius:theme:setup</code> change tout le thème de la boutique, en retirant d'abord le précédent."
+      },
+      {
+        "html": "<code>sylius:menu:remove</code> masque les entrées du back-office dont vous n'avez pas besoin."
+      }
+    ],
+    "ctaGithub": "Voir sur GitHub ↗",
+    "ctaDoc": "Documentation ↗",
+    "termPath": "~/ma-boutique",
+    "termLines": [
+      { "type": "cmd", "text": "castor sylius:add cms invoicing" },
+      { "type": "dim", "text": "installe · configure · migre · build" },
+      { "type": "ok", "text": "2 fonctionnalités activées" },
+      { "type": "cmd", "text": "castor sylius:remove cms" },
+      { "type": "dim", "text": "et l'annule, proprement" },
+      { "type": "ok", "text": "fonctionnalité retirée" },
+      { "type": "cmd", "text": "castor sylius:theme:setup canvas" },
+      { "type": "dim", "text": "change tout le thème de la boutique" },
+      { "type": "ok", "text": "thème activé" }
+    ]
+  },
+  "ecosystem": {
+    "title": "Une base qui a fait ses preuves",
+    "intro": "Sylius fait tourner des boutiques exigeantes depuis plus de dix ans. Une expertise e‑commerce et un historique de projets que peu de solutions peuvent montrer.",
+    "link": "Découvrir Sylius ↗",
+    "benefits": [
+      {
+        "title": "Communautaire",
+        "p": "Des partenaires, des éditeurs de solutions et des indépendants font vivre le projet."
+      }
+    ]
+  },
+  "salesKit": {
+    "tag": "Pour les agences et les intégrateurs",
+    "title": "Montrez à chaque prospect sa propre boutique",
+    "intro": "Le kit commercial fait tourner vos boutiques de démonstration dans une seule application Sylius, chacune sur son sous-domaine. Votre équipe commerciale les crée depuis une interface d'administration, sans développeur.",
+    "items": [
+      "Une boutique par prospect en quelques clics, depuis un catalogue prêt à l'emploi ou un catalogue créé par l'IA à partir de son propre site",
+      "Le thème qui lui ressemble, avec son logo et ses visuels",
+      "Prête à partager : un compte client, un back-office qui ne voit que cette boutique, et un mode privé si besoin"
+    ],
+    "cta": "Découvrir le kit commercial ↗"
+  },
+  "devKit": {
+    "tag": "Pour les développeurs",
+    "title": "Construisez votre boutique petit à petit",
+    "intro": "Le dev-kit fait évoluer votre boutique Sylius locale à partir d'un seul fichier, starter.yaml. Il compare ce que vous voulez avec ce qui tourne, et ne change que ce qui diffère.",
+    "items": [
+      "Le catalogue, le thème, les langues, les devises et les plugins de la boutique, décrits dans un seul fichier",
+      "Le plan de chaque changement avant de l'appliquer, avec le temps que prend chaque étape",
+      "Une interface d'administration avec un historique, ou le terminal avec castor dev-kit:tui"
+    ],
+    "cta": "Découvrir le dev-kit ↗",
+    "altAdmin": "La page Vitrine de l'administration du dev-kit, avec le plan d'un changement d'en-tête",
+    "altTerminal": "La vue d'ensemble du dev-kit dans le terminal, avec le plan à côté"
+  },
+  "supporters": {
+    "label": "Ils soutiennent Colibri Starter",
+    "logos": []
+  },
+  "footer": {
+    "product": "Le projet",
+    "resources": "Ressources"
+  }
+}

@@ -216,7 +216,7 @@ function docs_up(
     $site = docs_site();
 
     if (!is_dir($site)) {
-        io()->error(sprintf('The documentation website is not in %s. Clone the website with "git clone git@github.com:opencolibri/starter.git %s" (or pull it), or set DOCS_SITE_DIR.', $site, dirname($site)));
+        io()->error(sprintf('The documentation website is not in %s. Update the main checkout to the main branch, or set DOCS_SITE_DIR.', $site));
 
         return 1;
     }
@@ -249,11 +249,12 @@ function docs_stop(): int
 }
 
 /**
- * The docs-site/ folder of the opencolibri/starter website, cloned next to the main checkout unless DOCS_SITE_DIR says otherwise.
+ * The website/docs-site/ folder of the main checkout unless DOCS_SITE_DIR says otherwise: every worktree shares its
+ * dev server (and its node_modules), which serves the docs/ of the checkout that started it.
  */
 function docs_site(): string
 {
-    return getenv('DOCS_SITE_DIR') ?: dirname(main_checkout()) . '/starter/docs-site';
+    return getenv('DOCS_SITE_DIR') ?: main_checkout() . '/website/docs-site';
 }
 
 /**
