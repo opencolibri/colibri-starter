@@ -63,6 +63,11 @@ $tasks = [
     $plugin('Sylius Product Bundle Plugin', 'castor sylius:add product_bundle', [
         'src/Plugins/src/Installer/ProductBundleInstaller.php',
     ]),
+    $plugin('Monsieur Biz Settings Plugin', 'castor sylius:add settings && castor sylius:remove settings', [
+        'src/Plugins/src/Installer/SettingsInstaller.php',
+        'src/Plugins/src/Remover/SettingsRemover.php',
+        'src/Plugins/resources/settings/',
+    ]),
     $plugin('Setono Terms Plugin', 'castor sylius:add terms && castor sylius:remove terms', [
         'src/Plugins/src/Installer/TermsInstaller.php',
         'src/Plugins/src/Remover/TermsRemover.php',

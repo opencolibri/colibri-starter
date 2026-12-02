@@ -114,10 +114,20 @@ Its beta still requires `doctrine/persistence` 3 and Symfony UX 2: the install d
 
 Tooling and monitoring for the people who build the shop.
 
-| Plugin       | Description                                                    |
-|--------------|----------------------------------------------------------------|
-| ai_dev_tools | Dev-only AI tooling for Sylius, by Sylius                      |
-| bugsnag      | Official BugSnag notifier for Symfony applications, by Bugsnag |
+| Plugin       | Description                                                                                    |
+|--------------|------------------------------------------------------------------------------------------------|
+| ai_dev_tools | Dev-only AI tooling for Sylius, by Sylius                                                      |
+| bugsnag      | Official BugSnag notifier for Symfony applications, by Bugsnag                                 |
+| settings     | Settings panel in the admin, per channel and locale, for your app and plugins, by Monsieur Biz |
+
+`settings` installs `monsieurbiz/sylius-settings-plugin`: an admin settings panel whose
+values can differ per channel and per locale, read with the `setting()` Twig function or the `SettingsProviderInterface`
+service, and set from the console with `monsieurbiz:settings:set`. It declares no setting on its own, so the menu
+entry only shows once your app or another plugin declares one (`monsieurbiz_sylius_settings.plugins` in its config).
+Its recipe lives on the Monsieur Biz Flex endpoint, not on the contrib one: the install registers the bundle and copies
+its config and admin routes itself, then runs the migrations the plugin ships (written for MySQL only).
+`sylius:remove settings` drops the setting values; remove the settings your app declares first, or its container no
+longer compiles.
 
 ### Choosing the plugins interactively
 
@@ -155,6 +165,7 @@ castor sylius:remove invoicing cms
 | paypal       | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     |
 | recaptcha    | Remove Google reCAPTCHA v3 from customer registration, by karser                 |
 | seo          | Remove the SEO plugin and its SEO contents, by Dedi                              |
+| settings     | Remove the Settings plugin and the setting values, by Monsieur Biz               |
 | sitemap      | Remove the sitemap plugin and its generated sitemaps, by Stefan Doorn            |
 | stripe       | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE |
 | terms        | Remove the Terms plugin and its terms, by Setono                                 |
