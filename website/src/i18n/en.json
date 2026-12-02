@@ -1,0 +1,159 @@
+{
+  "locale": {
+    "label": "English",
+    "hreflang": "en",
+    "match": ["en"]
+  },
+  "meta": {
+    "title": "Colibri Starter · Your sovereign e-commerce store, ready in a few days",
+    "description": "Colibri Starter is a command-line tool that creates your complete e-commerce store in a single command. Host it anywhere, with no commission on your sales."
+  },
+  "lang": {
+    "label": "Language",
+    "en": "EN",
+    "fr": "FR",
+    "ro": "RO",
+    "de": "DE",
+    "es": "ES"
+  },
+  "redirect": {
+    "title": "Redirecting…",
+    "manual": "Choose a language:"
+  },
+  "announce": {
+    "tag": "New",
+    "textHtml": "Contributors: join us, Colibri Starter is built together.",
+    "byline": "A project by OpenColibri"
+  },
+  "nav": {
+    "why": "Why Colibri Starter",
+    "sovereignty": "Sovereignty",
+    "developers": "Developers",
+    "salesKit": "Sales kit",
+    "devKit": "Dev-kit",
+    "github": "GitHub ↗",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Your sovereign e‑commerce store, ready in a few days.",
+    "leadHtml": "Colibri Starter is a command-line tool that creates your complete e‑commerce store, ready to be tailored by your team or a partner. Host it wherever you like, <strong>with no commission on your sales</strong>.",
+    "alt": "Example Sylius store: product page"
+  },
+  "own": {
+    "title": "Why move away from a subscription platform",
+    "intro": "On a subscription platform, you pay every month, often a commission on your sales, and your data stays with the vendor. With Colibri Starter, your store and your data stay with you.",
+    "rentTitle": "Subscription platform",
+    "rentItems": [
+      "The subscription goes up with your revenue",
+      "Transaction fees and paid apps every month",
+      "Exporting your data is limited to what the vendor allows",
+      "The roadmap is up to the vendor"
+    ],
+    "ownTitle": "Colibri Starter",
+    "ownItems": [
+      "No platform subscription, no commission on sales",
+      "Your store and your data belong to you",
+      "Switch partner, host or solution whenever you want",
+      "Adjust the features to your business"
+    ]
+  },
+  "sovereignty": {
+    "title": "A sovereign store",
+    "intro": "You decide where your store and your customers' data live.",
+    "options": [
+      {
+        "tag": "You have your own infrastructure",
+        "title": "In-house",
+        "p": "On your servers or your cloud, your store joins the rest of your information system."
+      },
+      {
+        "tag": "You work with a partner",
+        "title": "Get expert advice",
+        "p": "Your partner recommends the hosting that fits your traffic, your budget and your constraints."
+      }
+    ],
+    "promiseTitle": "What you keep",
+    "promiseItems": [
+      "Your data, with no dependency on a vendor",
+      "The freedom to change hosts",
+      "Hosting in Europe, GDPR compliant"
+    ]
+  },
+  "found": {
+    "leadHtml": "Colibri Starter is a set of Castor commands (<a href=\"https://castor.jolicode.com\" target=\"_blank\" rel=\"noopener\">wait, what is Castor?</a>) around a standard Sylius project. You create a project, then add or remove features as your needs evolve. Your project stays standard: any Symfony team can pick it up.",
+    "dev": {
+      "title": "Are you a developer?"
+    },
+    "feats": [
+      {
+        "html": "<code>sylius:init</code> creates the project: Docker, Sylius, database, assets, fixtures and tests."
+      },
+      {
+        "html": "<code>sylius:add</code> installs, configures and migrates a plugin. <code>sylius:remove</code> takes it out again, configuration and migrations included."
+      },
+      {
+        "html": "<code>sylius:theme:setup</code> switches the whole store theme, removing the previous one first."
+      },
+      {
+        "html": "<code>sylius:menu:remove</code> hides the back-office entries you don't need."
+      }
+    ],
+    "ctaGithub": "View on GitHub ↗",
+    "ctaDoc": "Documentation ↗",
+    "termPath": "~/my-store",
+    "termLines": [
+      { "type": "cmd", "text": "castor sylius:add cms invoicing" },
+      { "type": "dim", "text": "install · configure · migrate · build" },
+      { "type": "ok", "text": "2 features enabled" },
+      { "type": "cmd", "text": "castor sylius:remove cms" },
+      { "type": "dim", "text": "and undoes it, cleanly" },
+      { "type": "ok", "text": "feature removed" },
+      { "type": "cmd", "text": "castor sylius:theme:setup canvas" },
+      { "type": "dim", "text": "switches the whole store theme" },
+      { "type": "ok", "text": "theme enabled" }
+    ]
+  },
+  "ecosystem": {
+    "title": "A proven foundation",
+    "intro": "Sylius has been running demanding stores for more than ten years. E‑commerce expertise and a track record of projects that few solutions can match.",
+    "link": "Discover Sylius ↗",
+    "benefits": [
+      {
+        "title": "Community-driven",
+        "p": "Partners, solution vendors and freelancers keep the project alive."
+      }
+    ]
+  },
+  "salesKit": {
+    "tag": "For agencies and integrators",
+    "title": "Show each prospect their own store",
+    "intro": "The sales kit runs your demo shops in a single Sylius app, each on its own subdomain. Your sales team creates them from an admin, without a developer.",
+    "items": [
+      "A shop per prospect in a few clicks, from a ready-made catalog or one built with AI from their own website",
+      "The theme that suits them, with their logo and banner images",
+      "Ready to share: a customer account, a back office that only sees this shop, and a private mode if needed"
+    ],
+    "cta": "Discover the sales kit ↗"
+  },
+  "devKit": {
+    "tag": "For developers",
+    "title": "Build your shop little by little",
+    "intro": "The dev-kit grows your local Sylius shop from a single file, starter.yaml. It compares what you want with what runs, and changes only what differs.",
+    "items": [
+      "The catalog, theme, languages, currencies and plugins of the shop, described in one file",
+      "The plan of each change before it runs, with how long each step takes",
+      "An admin with a history, or the terminal with castor dev-kit:tui"
+    ],
+    "cta": "Discover the dev-kit ↗",
+    "altAdmin": "The storefront page of the dev-kit admin, with the plan of a header change",
+    "altTerminal": "The overview of the dev-kit in the terminal, with the plan next to it"
+  },
+  "supporters": {
+    "label": "They support Colibri Starter",
+    "logos": []
+  },
+  "footer": {
+    "product": "The project",
+    "resources": "Resources"
+  }
+}
