@@ -9,12 +9,12 @@ import monorepoDocs from './src/integrations/monorepo-docs.mjs';
 import rehypeDocsLinks from './src/integrations/rehype-docs-links.mjs';
 import { themesSidebar } from './src/integrations/themes-sidebar.mjs';
 
-// Served under the website, at https://starter.opencolibri.org/docs/: the deployment workflow of the
-// repository builds this folder with this base and copies dist/ to the docs/ folder of the website.
+// Served under the website, at https://starter.opencolibri.org/docs/: the website workflow of the
+// repository (.github/workflows/website.yml) builds this folder with this base and copies dist/ to the docs/ folder of the website.
 const site = process.env.SITE_URL ?? 'https://starter.opencolibri.org';
 const base = process.env.ASTRO_BASE ?? '/docs/';
-// The docs/ folder of the opencolibri/colibri-starter monorepo, checked out next to the repository by default.
-const docsDir = process.env.DOCS_DIR ?? '../../colibri-starter/docs';
+// The docs/ folder of the repository (DOCS_DIR lets castor docs:up serve the docs/ of another checkout).
+const docsDir = process.env.DOCS_DIR ?? '../../docs';
 const repository = 'opencolibri/colibri-starter';
 
 export default defineConfig({

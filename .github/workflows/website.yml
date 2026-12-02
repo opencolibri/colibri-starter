@@ -1,0 +1,83 @@
+name: Website
+
+# Deploys the website (website/) at https://starter.opencolibri.org/ and the documentation website
+# (website/docs-site/, with the pages of docs/) under /docs/.
+# Pull requests only build both, so a broken documentation link fails the check.
+#
+# Requires Settings -> Pages -> Build and deployment -> Source set to "GitHub Actions". See website/DEPLOY.md.
+
+"on":
+    push:
+        branches: ["main"]
+        paths: ["website/**", "docs/**", ".github/workflows/website.yml"]
+    pull_request:
+        paths: ["website/**", "docs/**", ".github/workflows/website.yml"]
+    workflow_dispatch: ~
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+concurrency:
+    group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+    cancel-in-progress: false
+
+defaults:
+    run:
+        working-directory: website
+
+jobs:
+    build:
+        name: Build the website and its documentation
+        runs-on: ubuntu-latest
+        steps:
+            -   name: Checkout
+                uses: actions/checkout@v7
+
+            -   name: Setup Node.js
+                uses: actions/setup-node@v7
+                with:
+                    node-version: 24
+                    cache: npm
+                    cache-dependency-path: |
+                        website/package-lock.json
+                        website/docs-site/package-lock.json
+
+            -   name: Build the website
+                run: |
+                    npm ci
+                    npm run build
+
+            -   name: Build the documentation
+                working-directory: website/docs-site
+                run: |
+                    npm ci
+                    npm run build
+                env:
+                    DOCS_DIR: ${{ github.workspace }}/docs
+                    ASTRO_BASE: /docs/
+
+            -   name: Add the documentation to the website
+                run: |
+                    test ! -e dist/docs
+                    cp -R docs-site/dist dist/docs
+
+            -   name: Upload the site
+                if: github.event_name != 'pull_request'
+                uses: actions/upload-pages-artifact@v5
+                with:
+                    path: website/dist
+
+    deploy:
+        name: Deploy to GitHub Pages
+        needs: build
+        if: github.event_name != 'pull_request'
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            -   name: Deploy to GitHub Pages
+                id: deployment
+                uses: actions/deploy-pages@v5

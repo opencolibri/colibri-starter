@@ -2,7 +2,6 @@ node_modules/
 dist/
 .astro/
 *.log
-# Copied from the monorepo docs/ folder at build.
+# Copied from the docs/ folder of the repository at build.
 src/content/docs/
 public/images/
-.monorepo/

@@ -16,3 +16,4 @@
 /src/*/tests export-ignore
 /src/SalesKitBundle export-ignore
 /src/DevKitBundle export-ignore
+/website export-ignore

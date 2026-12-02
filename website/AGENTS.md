@@ -2,13 +2,14 @@
 
 ## Before editing
 
-**Always re-read files in this directory (`website/`) before modifying them.**
+**Always re-read files in this directory (`website/` of the monorepo) before modifying them.**
 
 The user may edit files manually between sessions. Do not overwrite their changes — check the current file state (indentation, content, structure) before applying a patch.
 
 ## Source of truth
 
-The documentation website lives in `docs-site/`, with its own `package.json`: see `docs-site/AGENTS.md`.
+The documentation website lives in `docs-site/`, with its own `package.json`: see `docs-site/AGENTS.md`. Its pages
+are in the `docs/` folder at the root of the repository.
 
 The site is built with **Astro** from `src/`.
 
@@ -29,7 +30,7 @@ npm run dev      # local development
 npm run build    # generates dist/
 ```
 
-Run commands from the repository root.
+Run commands from this `website/` folder. The deployment is described in `DEPLOY.md`.
 
 ## Commits
 
