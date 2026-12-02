@@ -106,8 +106,6 @@ privacy policy...) written in Markdown in the admin (**Configuration > Terms**),
 (`/{_locale}/terms/{slug}`) and a checkbox on the forms it is placed on (checkout complete, registration, contact),
 required or optional. Every change of a terms text is kept as a new version. The plugin ships no migration: its tables
 are migrated by the one generated on install. No terms exist until you create one, so no checkbox shows before.
-Its beta still requires `doctrine/persistence` 3 and Symfony UX 2: the install downgrades them, with
-`doctrine/doctrine-bundle` 2, until the plugin allows the newer versions (`sylius:remove terms` does not upgrade them back).
 `sylius:remove terms` drops the terms, and keeps the images uploaded in their contents (`public/media/terms`).
 
 ### Developer tools
