@@ -44,12 +44,13 @@ fails when a bundle is missing from `.gitattributes`.
 
 ## Monorepo tasks
 
-| Task                                   | What it does                                                                                    |
-|----------------------------------------|-------------------------------------------------------------------------------------------------|
-| `castor monorepo:packages [--json]`    | Lists the packages (`--json` is used to build the CI matrix)                                    |
-| `castor monorepo:merge`                | Regenerates the root `composer.json` from the packages                                          |
-| `castor monorepo:validate`             | Checks package metadata, internal dependencies and the root `composer.json`                     |
-| `castor monorepo:split [<package>...]` | Splits packages with [splitsh-lite](https://github.com/splitsh/lite) (dry-run without `--push`) |
+| Task                                               | What it does                                                                                           |
+|----------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| `castor monorepo:packages [--json]`                | Lists the packages (`--json` is used to build the CI matrix)                                           |
+| `castor monorepo:merge`                            | Regenerates the root `composer.json` from the packages                                                 |
+| `castor monorepo:validate`                         | Checks package metadata, internal dependencies and the root `composer.json`                            |
+| `castor monorepo:split [<package>...]`             | Splits packages with [splitsh-lite](https://github.com/splitsh/lite) (dry-run without `--push`)        |
+| `castor monorepo:lock-repositories [<package>...]` | Disables issues, pull requests, wiki and projects on the package repositories (`--dry-run` to preview) |
 
 ```bash
 castor monorepo:split                              # dry-run, prints the split SHA of every package
@@ -66,3 +67,4 @@ The remote of each package defaults to `git@github.com:{repository}.git` (`{repo
    autoload on `src/`, `"opencolibri/starter-core": "self.version"`), a `README.md` and a `LICENSE`.
 2. Register its tasks from an autoloaded `src/functions.php` with `TaskProviderRegistry::register()`.
 3. Run `castor monorepo:merge`, then `castor monorepo:validate` and `composer dump-autoload`.
+4. Once its repository exists, run `castor monorepo:lock-repositories <name>` to make it read-only.
