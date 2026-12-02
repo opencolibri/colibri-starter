@@ -89,6 +89,7 @@ What happens after the checkout, and what customers keep.
 | eu_vat    | EU VAT number on addresses, checked with VIES, and the reverse charge rule, by FLUX-SE  |
 | invoicing | Invoicing plugin for Sylius, by Sylius                                                  |
 | refund    | Basic refunds functionality for Sylius, by Sylius                                       |
+| terms     | Terms checkboxes on checkout, registration and contact, and a page per terms, by Setono |
 | wishlist  | Wishlist plugin for Sylius, by Sylius                                                   |
 
 `eu_vat` installs `flux-se/sylius-eu-vat-plugin`: a VAT number field on the addresses (checkout, address book, admin
@@ -99,6 +100,15 @@ and a European zone, the `EU` zone of the member states, created with the missin
 shop has none: change them in the admin channel form (**Configuration > Channels**). The VIES client needs the PHP
 `soap` extension, part of the image since this plugin: on an older stack, run `castor docker:build` then `castor up`
 first. `sylius:remove eu_vat` drops the VAT numbers and the channel settings, and keeps the `EU` zone and the countries.
+
+`terms` installs `setono/sylius-terms-plugin` 3.x, the one for Sylius 2, still in beta: terms (terms and conditions,
+privacy policy...) written in Markdown in the admin (**Configuration > Terms**), each with its own shop page
+(`/{_locale}/terms/{slug}`) and a checkbox on the forms it is placed on (checkout complete, registration, contact),
+required or optional. Every change of a terms text is kept as a new version. The plugin ships no migration: its tables
+are migrated by the one generated on install. No terms exist until you create one, so no checkbox shows before.
+Its beta still requires `doctrine/persistence` 3 and Symfony UX 2: the install downgrades them, with
+`doctrine/doctrine-bundle` 2, until the plugin allows the newer versions (`sylius:remove terms` does not upgrade them back).
+`sylius:remove terms` drops the terms, and keeps the images uploaded in their contents (`public/media/terms`).
 
 ### Developer tools
 
@@ -147,6 +157,7 @@ castor sylius:remove invoicing cms
 | seo          | Remove the SEO plugin and its SEO contents, by Dedi                              |
 | sitemap      | Remove the sitemap plugin and its generated sitemaps, by Stefan Doorn            |
 | stripe       | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE |
+| terms        | Remove the Terms plugin and its terms, by Setono                                 |
 | wishlist     | Wishlist plugin for Sylius, by Sylius                                            |
 
 ## Plugin migrations
@@ -154,7 +165,7 @@ castor sylius:remove invoicing cms
 A migration that ran in production cannot be taken back by deleting it: commit the migrations the plugins generate
 in the `migrations/` folder of the shop, so every environment follows.
 
-- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `seo`) generate theirs on install,
+- Plugins that add tables or columns without shipping migrations (`2fa`, `media`, `seo`, `terms`) generate theirs on install,
   with `doctrine:migrations:diff` restricted to the tables they change: it follows the installed plugin version and
   the database platform, and the schema drift of the other tables stays out of it.
 - `sylius:remove` first tells whether the plugin may have been deployed, from git: its package is in the committed
