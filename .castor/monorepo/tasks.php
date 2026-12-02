@@ -140,3 +140,84 @@ function split(
 
     return 0;
 }
+
+/**
+ * GitHub settings of a read-only split repository: like the Symfony components, issues and pull requests
+ * go to the monorepo, so the split repositories disable them (along with the wiki and the projects).
+ */
+const READ_ONLY_REPOSITORY_SETTINGS = [
+    'has_issues' => false,
+    'has_pull_requests' => false,
+    'has_wiki' => false,
+    'has_projects' => false,
+];
+
+/**
+ * Makes the package repositories read-only on GitHub (no issues, pull requests, wiki or projects), with the
+ * GitHub CLI. Only the repositories whose settings differ are changed.
+ *
+ * Examples:
+ *   castor monorepo:lock-repositories --dry-run   # show the repositories that would be changed
+ *   castor monorepo:lock-repositories             # lock every package repository
+ *   castor monorepo:lock-repositories menu
+ *
+ * @param list<string> $packages
+ */
+#[AsTask(name: 'lock-repositories', description: 'Disable issues, pull requests, wiki and projects on the package repositories')]
+function lock_repositories(
+    #[AsArgument(description: 'Packages to lock (name, short name or directory), all by default')]
+    array $packages = [],
+    #[AsOption(description: 'Show the repositories to change without changing them')]
+    bool $dryRun = false,
+): int {
+    $monorepo = monorepo();
+    $selected = [] === $packages
+        ? $monorepo->packages()
+        : array_map(static fn(string $package): array => $monorepo->package($package), $packages);
+
+    $rows = [];
+    $changed = 0;
+
+    foreach ($selected as $package) {
+        $repository = Monorepo::repositoryName($package['name']);
+        /** @var array<string, mixed> $current */
+        $current = json_decode(capture(['gh', 'api', 'repos/' . $repository]), true, flags: \JSON_THROW_ON_ERROR);
+
+        $enabled = array_keys(array_filter(
+            READ_ONLY_REPOSITORY_SETTINGS,
+            static fn(bool $wanted, string $setting): bool => ($current[$setting] ?? null) !== $wanted,
+            \ARRAY_FILTER_USE_BOTH,
+        ));
+
+        if ([] === $enabled) {
+            $rows[] = [$repository, '<info>read-only</info>'];
+
+            continue;
+        }
+
+        ++$changed;
+        $rows[] = [$repository, ($dryRun ? 'would disable ' : 'disabled ') . implode(', ', $enabled)];
+
+        if (!$dryRun) {
+            $command = ['gh', 'api', '--method', 'PATCH', 'repos/' . $repository, '--silent'];
+
+            foreach (READ_ONLY_REPOSITORY_SETTINGS as $setting => $value) {
+                array_push($command, '-F', \sprintf('%s=%s', $setting, $value ? 'true' : 'false'));
+            }
+
+            run($command, context: context()->withQuiet());
+        }
+    }
+
+    io()->table(['Repository', 'Settings'], $rows);
+
+    if (0 === $changed) {
+        io()->success('Every package repository is read-only.');
+    } elseif ($dryRun) {
+        io()->note(\sprintf('%d repository(ies) to lock, run the task without --dry-run to apply.', $changed));
+    } else {
+        io()->success(\sprintf('%d repository(ies) locked.', $changed));
+    }
+
+    return 0;
+}
