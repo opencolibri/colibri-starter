@@ -10,7 +10,7 @@ interface Props {
 const { locale, t } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const asset = (path: string) => `${base}/${path.replace(/^\//, '')}`;
-const repo = 'https://github.com/opencolibri/colibri-starter';
+const repo = 'https://github.com/opencolibri/starter';
 const docs = 'https://starter.opencolibri.org/docs/';
 const salesKitDocs = `${docs}sales-kit/`;
 const devKitDocs = `${docs}dev-kit/`;

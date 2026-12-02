@@ -43,7 +43,7 @@ jobs:
     split:
         name: "Split ${{ matrix.package.name }}"
         needs: packages
-        if: github.repository == 'opencolibri/colibri-starter'
+        if: github.repository == 'opencolibri/starter'
         runs-on: ubuntu-latest
         timeout-minutes: 20
         strategy:

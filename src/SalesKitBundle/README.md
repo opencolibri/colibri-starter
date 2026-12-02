@@ -5,9 +5,9 @@ one its storefront theme and header layout, keep it private for a customer, and 
 built on [Sylius Shadcn Admin UI](https://github.com/Sylius/ShadcnAdminUi). Each team builds its own sales kit
 instance from it: users, branding, colors, domains and extra pages stay in the instance.
 
-![The shops of a sales kit](https://raw.githubusercontent.com/opencolibri/colibri-starter/main/docs/images/sales-kit-shops.webp)
+![The shops of a sales kit](https://raw.githubusercontent.com/opencolibri/starter/main/docs/images/sales-kit-shops.webp)
 
-Developed in the [colibri-starter](https://github.com/opencolibri/colibri-starter) monorepo (`src/SalesKitBundle`), split
+Developed in the [starter](https://github.com/opencolibri/starter) monorepo (`src/SalesKitBundle`), split
 into the read-only [opencolibri/starter-sales-kit-bundle](https://github.com/opencolibri/starter-sales-kit-bundle) repository. Unlike
 the other packages, it is not a Castor plugin but a Symfony bundle. See the
 [sales kit section of the documentation](https://starter.opencolibri.org/docs/sales-kit/) for an overview.

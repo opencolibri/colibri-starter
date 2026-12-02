@@ -15,7 +15,7 @@ const site = process.env.SITE_URL ?? 'https://starter.opencolibri.org';
 const base = process.env.ASTRO_BASE ?? '/docs/';
 // The docs/ folder of the repository (DOCS_DIR lets castor docs:up serve the docs/ of another checkout).
 const docsDir = process.env.DOCS_DIR ?? '../../docs';
-const repository = 'opencolibri/colibri-starter';
+const repository = 'opencolibri/starter';
 
 export default defineConfig({
   site,

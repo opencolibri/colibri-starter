@@ -37,7 +37,7 @@ castor sylius:dataset:list
 castor sylius:dataset:load cellar
 ```
 
-Read the [documentation](https://github.com/opencolibri/colibri-starter/blob/main/docs/datasets/index.md) for usage.
+Read the [documentation](https://github.com/opencolibri/starter/blob/main/docs/datasets/index.md) for usage.
 
 Each dataset has a 240x320 thumbnail, the image of its first product, in `previews/<dataset>.webp`
 (`OpenColibri\Starter\Datasets\DatasetPreview::path()`), for dataset lists. After adding a dataset or changing its
@@ -46,5 +46,5 @@ first product, refresh them from the monorepo root with `castor datasets:thumbna
 ## Contributing
 
 This repository is a **read-only split** of the
-[opencolibri/colibri-starter](https://github.com/opencolibri/colibri-starter) monorepo.
+[opencolibri/starter](https://github.com/opencolibri/starter) monorepo.
 Please open issues and pull requests there.
