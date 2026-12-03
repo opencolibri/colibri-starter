@@ -57,6 +57,10 @@ $tasks = [
         'src/Plugins/src/Installer/InvoicingInstaller.php',
         'src/Plugins/src/Remover/InvoicingRemover.php',
     ]),
+    $plugin('Sylius Live One Page Checkout Plugin', 'castor sylius:add live_one_page_checkout && castor sylius:remove live_one_page_checkout', [
+        'src/Plugins/src/Installer/LiveOnePageCheckoutInstaller.php',
+        'src/Plugins/src/Remover/LiveOnePageCheckoutRemover.php',
+    ]),
     $plugin('Sylius Refund Plugin', 'castor sylius:add refund', [
         'src/Plugins/src/Installer/RefundInstaller.php',
     ]),

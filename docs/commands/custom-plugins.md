@@ -16,10 +16,10 @@ Themes work the same way, see [Your own themes](../themes/custom-themes.md).
 The attributes live in `OpenColibri\Starter\Plugins\Attribute`, take a required `name` argument, and can be put on a
 function or on a class.
 
-| Attribute                                           | Command                       | Called when                       |
-|-----------------------------------------------------|-------------------------------|-----------------------------------|
-| `#[AsPluginInstaller(name: '…', description: '…', package: '…', group: '…')]` | `castor sylius:add <name>`    | `sylius:add` picks the plugin     |
-| `#[AsPluginRemover(name: '…', description: '…')]`   | `castor sylius:remove <name>` | `sylius:remove` picks the plugin  |
+| Attribute                                                                                     | Command                       | Called when                      |
+|-----------------------------------------------------------------------------------------------|-------------------------------|----------------------------------|
+| `#[AsPluginInstaller(name: '…', description: '…', package: '…', group: '…', license: '…')]` | `castor sylius:add <name>`    | `sylius:add` picks the plugin    |
+| `#[AsPluginRemover(name: '…', description: '…')]`                                             | `castor sylius:remove <name>` | `sylius:remove` picks the plugin |
 
 `name` is the identifier you type on the command line, so keep it shell friendly: lowercase letters and underscores.
 
@@ -35,6 +35,10 @@ and filters the plugins by: `GroupedPluginInstallerInterface::PAYMENT` (`'paymen
 or `DEVELOPER` (see `PluginCategory`), or a name of your own, shown as its own category. A payment gateway
 (`PAYMENT`) is also offered next to Stripe, Mollie and PayPal when `castor docker:service:install sylius` asks which
 payment gateways to add. A class implements `GroupedPluginInstallerInterface` for the same result.
+
+The optional `license` of an installer is the SPDX identifier of the license of the plugin (`MIT`, `BUSL-1.1`...):
+the interactive prompts of `sylius:add` and `sylius:remove` show it in brackets after the description, and the
+dev-kit **Plugins** page next to the plugin. A class implements `LicensedPluginInstallerInterface` for the same result.
 
 ## Declaring a plugin
 
