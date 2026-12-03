@@ -111,8 +111,9 @@ the install wires its interfaces and traits onto the `Channel` and `Order` entit
 (the `one_page_checkout_enabled` column of the channels) and builds the assets. No channel uses it until you tick
 **Enable one page checkout** in its admin form (**Configuration > Channels**). A custom order processor of your app
 that changes the prices, promotions, shipping or taxes must also be tagged `sylius_live_one_page_checkout.order_processor`,
-or the one page checkout does not run it. `sylius:remove live_one_page_checkout` drops the column, and the channels go
-back to the checkout steps.
+or the one page checkout does not run it. Every storefront theme styles the page like its checkout steps (see
+[One page checkout](../themes/one-page-checkout.md)). `sylius:remove live_one_page_checkout` drops the column, and the
+channels go back to the checkout steps.
 
 Unlike the other plugins, it is not open source: its license, the Business Source License 1.1 (`BUSL-1.1`) of Sylius,
 allows any non-production use, and production use only while the Sylius telemetry (`sylius/telemetry`, which the

@@ -1,0 +1,54 @@
+// One page checkout of the live_one_page_checkout plugin, shared by every theme (see OnePageCheckout and
+// docs/themes/one-page-checkout.md). Imported at the root of app.scss (outside the light and dark scopes): it only
+// relies on Bootstrap's runtime variables, which each theme sets for both color schemes, so it follows the active
+// palette. The theme keeps the look of its headings, fields, buttons and cards.
+//
+// The page is the plugin one (.sylius-one-page-checkout): the header row of the checkout steps, then the sections
+// (shipping method, address, payment method) and the sticky summary card.
+
+.sylius-one-page-checkout {
+  // Shipping and payment choices: each card is the label of its radio button. The selected one is outlined with the
+  // link color, which each theme keeps at 4.5:1 on its surfaces.
+  .card.bg-body-tertiary {
+    border: 1px solid var(--bs-border-color) !important;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    > label {
+      cursor: pointer;
+    }
+
+    &:hover {
+      border-color: var(--bs-link-color) !important;
+    }
+
+    &:has(.form-check-input:checked) {
+      border-color: var(--bs-link-color) !important;
+      box-shadow: inset 0 0 0 1px var(--bs-link-color);
+    }
+
+    &:has(.form-check-input:focus-visible) {
+      outline: 2px solid var(--bs-link-color);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  // Summary: a card on the page surface, outlined in both schemes (a shadow alone vanishes on a dark page).
+  .summary-card {
+    border: 1px solid var(--bs-border-color) !important;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+  }
+
+  .summary-item-thumb {
+    background-color: var(--bs-tertiary-bg) !important;
+  }
+
+  // The Sylius loader paints its dots with an inline Sylius green.
+  .sylius-shop-loader [class^="spinner-dot-"] {
+    background-color: var(--bs-link-color) !important;
+  }
+}

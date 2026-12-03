@@ -141,7 +141,7 @@ final readonly class ThemeBundle
         $hooksFiles = [];
 
         // The header layout first: a theme may override its templates (its search).
-        foreach ([HeaderLayout::resourcesDir(), self::resourcesDir($theme), ColorScheme::resourcesDir()] as $resourcesDir) {
+        foreach ([HeaderLayout::resourcesDir(), self::resourcesDir($theme), ColorScheme::resourcesDir(), OnePageCheckout::resourcesDir()] as $resourcesDir) {
             foreach ((new Finder())->files()->in($resourcesDir) as $file) {
                 $path = $file->getRelativePathname();
 

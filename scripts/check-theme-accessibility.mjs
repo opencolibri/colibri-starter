@@ -44,6 +44,7 @@ const coreIssues = [
   { rule: 'button-name', match: /data-live-action-param="removeItem"/, reason: 'the cart "remove item" button only holds an icon (cart/index/content/form/sections/general/items/body/remove.html.twig)' },
   { rule: 'color-contrast', match: /\.disabled > \.page-link/, reason: 'disabled pagination link: WCAG exempts inactive controls, but the Sylius pager renders it without aria-disabled' },
   { rule: 'label', match: /_quantity"/, reason: 'the cart quantity input is rendered with label: false (cart/index/content/form/sections/general/items/body/quantity.html.twig)' },
+  { rule: 'button-name', match: /data-action="live#\$render"/, reason: 'the "apply coupon" button of the one page checkout only holds an icon (live_one_page_checkout plugin, shop/checkout/one_page/content/form/sections/summary/coupon.html.twig)' },
 ];
 const defaultBaseUrl = `https://${storefrontDomain()}/en_US/`;
 const preferredProductSlug = 'comet-pulse-t-shirt';
@@ -66,7 +67,8 @@ function printUsage() {
   console.log(`Usage: node scripts/check-theme-accessibility.mjs [theme] [options]
 
 Run axe-core ${axeVersion} (WCAG 2.1 A/AA, landmarks, headings) on the homepage, a category
-page, a product page and the cart of the active storefront theme, at desktop
+page, a product page and the cart of the active storefront theme (and the one page checkout, when
+the channel uses the live_one_page_checkout plugin), at desktop
 (${viewports.desktop.width}px) and mobile (${viewports.mobile.width}px) widths, in its light and dark color
 schemes, and report the violations with their selectors (and contrast ratios for color-contrast).
 
@@ -522,6 +524,14 @@ async function main() {
       { name: 'product', url: new URL(productUrl) },
       { name: 'cart', url: cartUrl },
     ];
+
+    // The one page checkout of the live_one_page_checkout plugin, when the channel uses it (the checkout then
+    // redirects there).
+    const checkoutUrl = await evaluate(`fetch(${JSON.stringify(new URL('checkout/', options.baseUrl).href)}, { credentials: 'same-origin' })
+      .then(response => response.url)`, { awaitPromise: true });
+    if (typeof checkoutUrl === 'string' && new URL(checkoutUrl).pathname.endsWith('/checkout/one-page')) {
+      pages.push({ name: 'one page checkout', url: new URL(checkoutUrl) });
+    }
 
     const report = { theme: options.theme ?? null, axeVersion, baseUrl: options.baseUrl.href, pages: [] };
     // Every theme ships both color schemes: the system preference picks one, the switcher staying in "Auto" mode.
