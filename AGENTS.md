@@ -173,6 +173,10 @@ Where the header shows the category menu and the search is a header layout optio
 menu column): style the menu and the search, and scope a placement-specific rule under its class. See
 `docs/themes/header-layout.md`.
 
+The one page checkout of the `live_one_page_checkout` plugin is styled once for every theme in
+`src/Themes/one_page_checkout/` (its header renders the theme `sylius_shop.checkout.common.header` hook, its styles
+use Bootstrap's runtime variables): never copy it into a theme. See `docs/themes/one-page-checkout.md`.
+
 Never rely on `data-test-*` attributes in CSS selectors. They are testing
 helpers and may not be present in the production storefront; target stable
 classes or semantic structure instead.

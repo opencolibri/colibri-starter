@@ -10,6 +10,7 @@ use OpenColibri\Starter\Core\Component\RemoverInterface;
 use OpenColibri\Starter\Core\Util\Javascript;
 use OpenColibri\Starter\Themes\ColorScheme;
 use OpenColibri\Starter\Themes\HeaderLayout;
+use OpenColibri\Starter\Themes\OnePageCheckout;
 
 use function Castor\finder;
 use function Castor\fs;
@@ -35,6 +36,7 @@ final class CanvasRemover implements RemoverInterface
         }
         Javascript::removeImport($app, 'assets/shop/entrypoint.js', './styles/app.scss');
         ColorScheme::remove($app);
+        OnePageCheckout::remove($app);
         HeaderLayout::remove($app);
     }
 }

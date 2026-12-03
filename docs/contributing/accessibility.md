@@ -41,8 +41,9 @@ node scripts/check-theme-accessibility.mjs tech --viewport mobile --max-nodes 0
 
 [axe-core](https://github.com/dequelabs/axe-core) runs the WCAG 2.1 A and AA rules (color contrast, labels, image
 alternatives, link and button names, ARIA…) plus the landmark and heading best practices on the homepage, the first
-category, a product that can be bought and the cart holding it, at 1440px and 390px wide. Entrance animations are
-finished and the page is scrolled first, so the final state is checked.
+category, a product that can be bought and the cart holding it, at 1440px and 390px wide. When the channel uses the
+[one page checkout](../themes/one-page-checkout.md) (`live_one_page_checkout` plugin), the checkout page is checked too.
+Entrance animations are finished and the page is scrolled first, so the final state is checked.
 
 Each violation is listed with its CSS selector and text; contrast violations also give the ratio, the expected one
 and both colors:
@@ -63,7 +64,7 @@ a bright primary button must also set `.btn-primary { color: var(--bs-btn-color)
 
 Violations that come from the Sylius core templates rather than from the theme (no `<main>` landmark in the shop
 layout, header links with `role="menuitem"` outside of a menu, the icon-only "remove" button and the unlabelled
-quantity input of the cart) are listed apart and do not fail the check, like the disabled "Previous" link of the
+quantity input of the cart, the icon-only "apply coupon" button of the one page checkout) are listed apart and do not fail the check, like the disabled "Previous" link of the
 pager (WCAG exempts inactive controls, axe-core does not see it as disabled). The Bootstrap utilities used by core
 templates (`text-body-tertiary`, `text-black-50`, `text-muted`…) are not exempt: the theme owns their colors, through
 the Bootstrap custom properties (`--bs-tertiary-color`, `--bs-secondary-color`…) or an override of the utility.
