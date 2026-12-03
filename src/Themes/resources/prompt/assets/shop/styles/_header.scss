@@ -105,7 +105,8 @@ header .navbar {
   }
 }
 
-body[data-route^="sylius_shop_checkout"] .prompt-category-nav__links .nav-link {
+// The checkout steps and the one page checkout (live_one_page_checkout plugin), whose header sits on .bg-white.
+:is(body[data-route^="sylius_shop_checkout"], .sylius-one-page-checkout) .prompt-category-nav__links .nav-link {
   color: $text-muted !important;
 
   &:hover,
