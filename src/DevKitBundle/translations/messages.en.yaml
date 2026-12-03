@@ -82,6 +82,7 @@ opencolibri_dev_kit:
         imported_zip: 'Imported zip'
         installed: 'installed'
         instead_of: 'Instead of %name%'
+        license: 'License'
         load_description: 'Replaces the catalog of the default channel; orders and customers are kept. The plan shows before anything runs.'
         load_into_the_shop: 'Load this catalog into the shop'
         load_sylius_description: 'Loads the demo data of Sylius: purges the whole database, orders and customers included.'

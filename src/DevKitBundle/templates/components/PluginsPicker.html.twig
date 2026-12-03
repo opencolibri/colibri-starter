@@ -41,6 +41,7 @@
                                                     <code class="font-mono">{{ plugin.name }}</code>
                                                     {% if plugin.name in installed %}<twig:shadcn:Badge variant="secondary">{{ 'opencolibri_dev_kit.ui.installed'|trans }}</twig:shadcn:Badge>{% endif %}
                                                     {% if locked %}<twig:shadcn:Badge variant="outline">{{ 'opencolibri_dev_kit.ui.not_removable'|trans }}</twig:shadcn:Badge>{% endif %}
+                                                    {% if plugin.license ?? null %}<twig:shadcn:Badge variant="outline" title="{{ 'opencolibri_dev_kit.ui.license'|trans }}">{{ plugin.license }}</twig:shadcn:Badge>{% endif %}
                                                 </span>
                                                 <span class="text-muted-foreground">{{ plugin.description }}</span>
                                             </span>

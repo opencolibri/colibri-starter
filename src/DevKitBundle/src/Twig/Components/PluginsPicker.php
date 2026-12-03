@@ -22,7 +22,7 @@ final class PluginsPicker
     use FiltersByCategoryTrait;
     use PlansChangeTrait;
 
-    /** @var list<array<string, mixed>> the plugins of dev-kit:catalog: name, description, removable, category */
+    /** @var list<array<string, mixed>> the plugins of dev-kit:catalog: name, description, license, removable, category */
     #[LiveProp]
     public array $plugins = [];
 
@@ -92,7 +92,7 @@ final class PluginsPicker
         $words = array_filter(preg_split('/\s+/', mb_strtolower(trim($this->query))) ?: []);
 
         return array_values(array_filter($this->plugins, static function (array $plugin) use ($words): bool {
-            $haystack = mb_strtolower(str_replace('_', ' ', (string) ($plugin['name'] ?? '')) . ' ' . ($plugin['name'] ?? '') . ' ' . ($plugin['description'] ?? ''));
+            $haystack = mb_strtolower(str_replace('_', ' ', (string) ($plugin['name'] ?? '')) . ' ' . ($plugin['name'] ?? '') . ' ' . ($plugin['description'] ?? '') . ' ' . ($plugin['license'] ?? ''));
 
             foreach ($words as $word) {
                 if (!str_contains($haystack, $word)) {

@@ -19,7 +19,9 @@ castor sylius:add cms invoicing refund
 
 The plugins come by category, the ones the [dev-kit](../dev-kit/index.md) **Plugins** page groups and filters them by.
 Their descriptions are the ones displayed next to each plugin in the interactive prompt, and end with the vendor
-of the plugin, to credit its authors.
+of the plugin, to credit its authors. The **License** column gives the license of each plugin, also shown in brackets
+in the interactive prompt and next to the plugin in the dev-kit: check it before you deploy a plugin, a source-available
+license (`BUSL-1.1`) restricts its production use.
 
 ### Payment gateways
 
@@ -30,11 +32,11 @@ castor sylius:add stripe
 castor sylius:remove paypal
 ```
 
-| Plugin | Package                        | Description                                                                      |
-|--------|--------------------------------|----------------------------------------------------------------------------------|
-| mollie | `sylius/mollie-plugin`         | Mollie payment gateway (cards, iDEAL, Bancontact, Klarna...), by Sylius          |
-| paypal | `sylius/paypal-plugin`         | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     |
-| stripe | `flux-se/sylius-stripe-plugin` | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE |
+| Plugin | Package                        | Description                                                                      | License |
+|--------|--------------------------------|----------------------------------------------------------------------------------|---------|
+| mollie | `sylius/mollie-plugin`         | Mollie payment gateway (cards, iDEAL, Bancontact, Klarna...), by Sylius          | `MIT`   |
+| paypal | `sylius/paypal-plugin`         | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     | `MIT`   |
+| stripe | `flux-se/sylius-stripe-plugin` | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE | `MIT`   |
 
 Once a gateway is added, create its payment method in the admin (**Configuration > Payment methods**) with your
 account credentials. `castor docker:service:install sylius` also asks which payment gateways the new shop should have
@@ -45,24 +47,24 @@ are removed with `sylius:remove`, and the picked ones it lacks are added with `s
 
 Protect the accounts and the forms, and handle personal data.
 
-| Plugin    | Description                                                                                   |
-|-----------|-----------------------------------------------------------------------------------------------|
-| 2fa       | Two-factor authentication (authenticator app or email) for admin and shop users, by bitExpert |
-| altcha    | Add ALTCHA (self-hosted, privacy-friendly captcha) to customer registration, by tito10047     |
-| gdpr      | GDPR plugin for Sylius, by Synolia                                                            |
-| recaptcha | Add Google reCAPTCHA v3 to customer registration, by karser                                   |
+| Plugin    | Description                                                                                   | License    |
+|-----------|-----------------------------------------------------------------------------------------------|------------|
+| 2fa       | Two-factor authentication (authenticator app or email) for admin and shop users, by bitExpert | `MIT`      |
+| altcha    | Add ALTCHA (self-hosted, privacy-friendly captcha) to customer registration, by tito10047     | `MIT`      |
+| gdpr      | GDPR plugin for Sylius, by Synolia                                                            | `EUPL-1.2` |
+| recaptcha | Add Google reCAPTCHA v3 to customer registration, by karser                                   | `MIT`      |
 
 ### Catalog and content
 
 Pages, media, SEO and product bundles around the catalog.
 
-| Plugin         | Description                                                           |
-|----------------|-----------------------------------------------------------------------|
-| cms            | CMS plugin for Sylius applications, by Sylius                         |
-| media          | Media management bundle for Symfony applications, by JoliCode         |
-| product_bundle | Product bundle for Sylius, by Sylius                                  |
-| seo            | SEO metadata, OpenGraph, noindex rules and rich snippets, by Dedi     |
-| sitemap        | XML sitemap of the products, taxons and static pages, by Stefan Doorn |
+| Plugin         | Description                                                           | License |
+|----------------|-----------------------------------------------------------------------|---------|
+| cms            | CMS plugin for Sylius applications, by Sylius                         | `MIT`   |
+| media          | Media management bundle for Symfony applications, by JoliCode         | `MIT`   |
+| product_bundle | Product bundle for Sylius, by Sylius                                  | `MIT`   |
+| seo            | SEO metadata, OpenGraph, noindex rules and rich snippets, by Dedi     | `MIT`   |
+| sitemap        | XML sitemap of the products, taxons and static pages, by Stefan Doorn | `MIT`   |
 
 `seo` installs `dedi/sylius-seo-plugin`: metadata and OpenGraph for the channels, products, taxons and any shop URL
 (**Marketing > SEO**), noindex rules, canonical and hreflang links, breadcrumb and product rich snippets, and Google
@@ -84,13 +86,14 @@ list `http://` URLs. `sylius:remove sitemap` also deletes the generated files.
 
 What happens after the checkout, and what customers keep.
 
-| Plugin    | Description                                                                             |
-|-----------|-----------------------------------------------------------------------------------------|
-| eu_vat    | EU VAT number on addresses, checked with VIES, and the reverse charge rule, by FLUX-SE  |
-| invoicing | Invoicing plugin for Sylius, by Sylius                                                  |
-| refund    | Basic refunds functionality for Sylius, by Sylius                                       |
-| terms     | Terms checkboxes on checkout, registration and contact, and a page per terms, by Setono |
-| wishlist  | Wishlist plugin for Sylius, by Sylius                                                   |
+| Plugin                 | Description                                                                             | License    |
+|------------------------|-----------------------------------------------------------------------------------------|------------|
+| eu_vat                 | EU VAT number on addresses, checked with VIES, and the reverse charge rule, by FLUX-SE  | `MIT`      |
+| invoicing              | Invoicing plugin for Sylius, by Sylius                                                  | `MIT`      |
+| live_one_page_checkout | Checkout on a single page, updated live, enabled per channel, by Sylius                 | `BUSL-1.1` |
+| refund                 | Basic refunds functionality for Sylius, by Sylius                                       | `MIT`      |
+| terms                  | Terms checkboxes on checkout, registration and contact, and a page per terms, by Setono | `MIT`      |
+| wishlist               | Wishlist plugin for Sylius, by Sylius                                                   | `MIT`      |
 
 `eu_vat` installs `flux-se/sylius-eu-vat-plugin`: a VAT number field on the addresses (checkout, address book, admin
 order), checked against the European Commission VIES service, and the reverse charge rule: a customer of another
@@ -100,6 +103,21 @@ and a European zone, the `EU` zone of the member states, created with the missin
 shop has none: change them in the admin channel form (**Configuration > Channels**). The VIES client needs the PHP
 `soap` extension, part of the image since this plugin: on an older stack, run `castor docker:build` then `castor up`
 first. `sylius:remove eu_vat` drops the VAT numbers and the channel settings, and keeps the `EU` zone and the countries.
+
+`live_one_page_checkout` installs `sylius/live-one-page-checkout-plugin`: the address, shipping, payment and summary of
+the checkout on one page, recalculated live (Symfony UX Live Components) as the customer fills it in. Its contrib
+recipe registers the bundle, imports its config and routes, and imports its shop assets in `assets/shop/entrypoint.js`;
+the install wires its interfaces and traits onto the `Channel` and `Order` entities, runs the migration the plugin ships
+(the `one_page_checkout_enabled` column of the channels) and builds the assets. No channel uses it until you tick
+**Enable one page checkout** in its admin form (**Configuration > Channels**). A custom order processor of your app
+that changes the prices, promotions, shipping or taxes must also be tagged `sylius_live_one_page_checkout.order_processor`,
+or the one page checkout does not run it. `sylius:remove live_one_page_checkout` drops the column, and the channels go
+back to the checkout steps.
+
+Unlike the other plugins, it is not open source: its license, the Business Source License 1.1 (`BUSL-1.1`) of Sylius,
+allows any non-production use, and production use only while the Sylius telemetry (`sylius/telemetry`, which the
+plugin requires) stays enabled, and not to sell a competing offering. Each version becomes MIT four years after its release.
+Read its [license](https://github.com/Sylius/LiveOnePageCheckoutPlugin/blob/main/LICENSE) before you deploy it.
 
 `terms` installs `setono/sylius-terms-plugin` 3.x, the one for Sylius 2, still in beta: terms (terms and conditions,
 privacy policy...) written in Markdown in the admin (**Configuration > Terms**), each with its own shop page
@@ -112,10 +130,10 @@ are migrated by the one generated on install. No terms exist until you create on
 
 Tooling and monitoring for the people who build the shop.
 
-| Plugin       | Description                                                    |
-|--------------|----------------------------------------------------------------|
-| ai_dev_tools | Dev-only AI tooling for Sylius, by Sylius                      |
-| bugsnag      | Official BugSnag notifier for Symfony applications, by Bugsnag |
+| Plugin       | Description                                                    | License |
+|--------------|----------------------------------------------------------------|---------|
+| ai_dev_tools | Dev-only AI tooling for Sylius, by Sylius                      | `MIT`   |
+| bugsnag      | Official BugSnag notifier for Symfony applications, by Bugsnag | `MIT`   |
 
 ### Choosing the plugins interactively
 
@@ -138,25 +156,26 @@ castor sylius:remove invoicing cms
 
 ![Removing multiple Sylius plugins with the sylius remove command](../images/sylius-remove-plugins.svg)
 
-| Plugin       | Description                                                                      |
-|--------------|----------------------------------------------------------------------------------|
-| 2fa          | Remove two-factor authentication from admin and shop users, by bitExpert         |
-| ai_dev_tools | Dev-only AI tooling for Sylius, by Sylius                                        |
-| altcha       | Remove ALTCHA from customer registration, by tito10047                           |
-| api          | Sylius API and its test tooling, by Sylius                                       |
-| bugsnag      | Official BugSnag notifier for Symfony applications, by Bugsnag                   |
-| cms          | CMS plugin for Sylius applications, by Sylius                                    |
-| eu_vat       | Remove the EU VAT plugin and the VAT numbers, by FLUX-SE                         |
-| gdpr         | GDPR plugin for Sylius, by Synolia                                               |
-| invoicing    | Invoicing plugin for Sylius, by Sylius                                           |
-| mollie       | Mollie payment gateway (cards, iDEAL, Bancontact, Klarna...), by Sylius          |
-| paypal       | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     |
-| recaptcha    | Remove Google reCAPTCHA v3 from customer registration, by karser                 |
-| seo          | Remove the SEO plugin and its SEO contents, by Dedi                              |
-| sitemap      | Remove the sitemap plugin and its generated sitemaps, by Stefan Doorn            |
-| stripe       | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE |
-| terms        | Remove the Terms plugin and its terms, by Setono                                 |
-| wishlist     | Wishlist plugin for Sylius, by Sylius                                            |
+| Plugin                 | Description                                                                      | License    |
+|------------------------|----------------------------------------------------------------------------------|------------|
+| 2fa                    | Remove two-factor authentication from admin and shop users, by bitExpert         | `MIT`      |
+| ai_dev_tools           | Dev-only AI tooling for Sylius, by Sylius                                        | `MIT`      |
+| altcha                 | Remove ALTCHA from customer registration, by tito10047                           | `MIT`      |
+| api                    | Sylius API and its test tooling, by Sylius                                       | `MIT`      |
+| bugsnag                | Official BugSnag notifier for Symfony applications, by Bugsnag                   | `MIT`      |
+| cms                    | CMS plugin for Sylius applications, by Sylius                                    | `MIT`      |
+| eu_vat                 | Remove the EU VAT plugin and the VAT numbers, by FLUX-SE                         | `MIT`      |
+| gdpr                   | GDPR plugin for Sylius, by Synolia                                               | `EUPL-1.2` |
+| invoicing              | Invoicing plugin for Sylius, by Sylius                                           | `MIT`      |
+| live_one_page_checkout | Remove the one page checkout, back to the checkout steps, by Sylius              | `BUSL-1.1` |
+| mollie                 | Mollie payment gateway (cards, iDEAL, Bancontact, Klarna...), by Sylius          | `MIT`      |
+| paypal                 | PayPal payment gateway (PayPal Commerce Platform), by Sylius                     | `MIT`      |
+| recaptcha              | Remove Google reCAPTCHA v3 from customer registration, by karser                 | `MIT`      |
+| seo                    | Remove the SEO plugin and its SEO contents, by Dedi                              | `MIT`      |
+| sitemap                | Remove the sitemap plugin and its generated sitemaps, by Stefan Doorn            | `MIT`      |
+| stripe                 | Stripe payment gateway (Checkout, Payment Element, express checkout), by FLUX-SE | `MIT`      |
+| terms                  | Remove the Terms plugin and its terms, by Setono                                 | `MIT`      |
+| wishlist               | Wishlist plugin for Sylius, by Sylius                                            | `MIT`      |
 
 ## Plugin migrations
 
