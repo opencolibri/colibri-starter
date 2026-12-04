@@ -7,6 +7,7 @@ namespace OpenColibri\Starter\SalesKit\Extension;
 use OpenColibri\Starter\Core\App;
 use OpenColibri\Starter\Core\PhpFile;
 use OpenColibri\Starter\Core\Util\Database;
+use OpenColibri\Starter\Core\Util\Entity;
 use OpenColibri\Starter\Core\Util\Log;
 use OpenColibri\Starter\Core\Util\Runner;
 use OpenColibri\Starter\Fixtures\CatalogFixtures;
@@ -81,15 +82,21 @@ final class PrivateShopExtension implements FixturesExtensionInterface
     }
 
     /**
-     * sylius-standard always ships src/Entity/Channel/Channel.php, so the private shop field is wired onto it.
+     * The private shop field is wired onto the entity of the application that extends the Sylius Channel model.
      *
      * @return bool whether the entity was changed
      */
     public static function wireChannelEntity(App $app): bool
     {
-        $path = $app->directory() . '/src/Entity/Channel/Channel.php';
+        $entity = Entity::find($app, 'Sylius\\Component\\Core\\Model\\Channel');
 
-        if (!is_file($path) || str_contains((string) file_get_contents($path), 'ImportPrivateShopAwareTrait')) {
+        if (null === $entity) {
+            return false;
+        }
+
+        $path = $app->directory() . '/' . $entity;
+
+        if (str_contains((string) file_get_contents($path), 'ImportPrivateShopAwareTrait')) {
             return false;
         }
 
@@ -98,7 +105,7 @@ final class PrivateShopExtension implements FixturesExtensionInterface
             ->addTrait('App\\Entity\\Channel\\ImportPrivateShopAwareTrait')
             ->save()
         ;
-        Log::comment('Wired the private shop field onto src/Entity/Channel/Channel.php.');
+        Log::comment(\sprintf('Wired the private shop field onto %s.', $entity));
 
         return true;
     }
