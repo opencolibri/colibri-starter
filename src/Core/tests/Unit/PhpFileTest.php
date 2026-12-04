@@ -492,6 +492,54 @@ final class PhpFileTest extends TestCase
         static::assertStringContainsString("\$foo = 'bar';", $saved);
     }
 
+    public function testSaveKeepsTheFormattingOfTheCodeLeftAsItWas(): void
+    {
+        $filePath = $this->tempDir . '/App/Order.php';
+        $original = <<<'PHP'
+            <?php
+
+            /*
+             * This file is part of the Sylius package.
+             */
+
+            declare(strict_types=1);
+
+            namespace App\Entity\Order;
+
+            use Doctrine\ORM\Mapping as ORM;
+            use Sylius\Component\Core\Model\Order as BaseOrder;
+
+            #[ORM\Entity]
+            #[ORM\Table(name: 'sylius_order')]
+            class Order extends BaseOrder
+            {
+                public function   getNotes(): array { return []; }
+            }
+
+            PHP;
+        $this->filesystem->dumpFile($filePath, $original);
+
+        (new PhpFile($filePath))
+            ->addInterface('Vendor\\Plugin\\Entity\\OrderInterface')
+            ->addTrait('Vendor\\Plugin\\Entity\\OrderTrait')
+            ->save();
+
+        $saved = file_get_contents($filePath);
+
+        static::assertIsString($saved);
+        static::assertStringContainsString("declare(strict_types=1);\n\nnamespace App\\Entity\\Order;\n\nuse Doctrine", $saved);
+        static::assertStringContainsString('class Order extends BaseOrder implements OrderInterface', $saved);
+        static::assertStringContainsString('    use OrderTrait;', $saved);
+        static::assertStringContainsString('public function   getNotes(): array { return []; }', $saved);
+
+        (new PhpFile($filePath))
+            ->removeTrait('Vendor\\Plugin\\Entity\\OrderTrait')
+            ->removeInterface('Vendor\\Plugin\\Entity\\OrderInterface')
+            ->save();
+
+        static::assertSame($original, file_get_contents($filePath));
+    }
+
     private function createFilePath(): string
     {
         $filePath = $this->tempDir . '/App/TestClass.php';
