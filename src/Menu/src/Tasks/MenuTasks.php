@@ -9,12 +9,14 @@ use Castor\Attribute\AsRawTokens;
 use Castor\Attribute\AsTask;
 use OpenColibri\Starter\Core\App;
 use OpenColibri\Starter\Core\PhpFile;
+use OpenColibri\Starter\Core\Util\AppClass;
 
 use function Castor\fs;
 use function Castor\io;
 
 final class MenuTasks
 {
+    /** Where the listener is created: once it exists, it is found wherever the developer moved it under src/. */
     private const string LISTENER_FILE = 'src/Menu/Admin/RemoveMenuItemsListener.php';
 
     public function __construct(
@@ -143,20 +145,27 @@ final class MenuTasks
             implode(', ', $items)
         );
 
-        fs()->dumpFile($this->buildListenerFilename($app), $this->buildListener($items));
+        $path = $this->listenerPath($app);
+
+        fs()->dumpFile($app->directory() . '/' . $path, $this->buildListener($items, AppClass::namespaceOf($path)));
 
         io()->success($successMessage);
     }
 
     private function buildListenerFilename(App $app): string
     {
-        return $app->directory() . '/' . self::LISTENER_FILE;
+        return $app->directory() . '/' . $this->listenerPath($app);
+    }
+
+    private function listenerPath(App $app): string
+    {
+        return AppClass::find($app, 'RemoveMenuItemsListener') ?? self::LISTENER_FILE;
     }
 
     /**
      * @param string[] $items
      */
-    private function buildListener(array $items): string
+    private function buildListener(array $items, string $namespace): string
     {
         $hiddenItems = \sprintf(
             "[\n%s\n    ]",
@@ -174,7 +183,7 @@ final class MenuTasks
 
             declare(strict_types=1);
 
-            namespace App\\Menu\\Admin;
+            namespace {$namespace};
 
             use Sylius\\Bundle\\UiBundle\\Menu\\Event\\MenuBuilderEvent;
             use Symfony\\Component\\EventDispatcher\\Attribute\\AsEventListener;

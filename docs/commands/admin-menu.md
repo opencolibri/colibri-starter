@@ -9,7 +9,8 @@ Provided by `opencolibri/starter-menu`. Clean up the Sylius Admin panel by remov
 
 This command generates `application/src/Menu/Admin/RemoveMenuItemsListener.php`, a Symfony
 event listener that hides matching items from the admin main menu. Subsequent runs
-automatically merge new items into the existing list without prompting.
+automatically merge new items into the existing list without prompting. You can move the listener anywhere under
+`src/`: the command finds it by its class name and keeps its namespace.
 
 Pass one or more menu item names as arguments. Use `parent/child` syntax for sub-items.
 

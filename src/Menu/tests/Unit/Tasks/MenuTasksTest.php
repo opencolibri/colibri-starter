@@ -169,6 +169,22 @@ final class MenuTasksTest extends TestCase
         static::assertSame(['catalog/products', 'sales/orders'], $this->readRemovedMenuItems());
     }
 
+    public function testRemoveMergesWithTheListenerWhereverTheDeveloperMovedIt(): void
+    {
+        $this->createListenerFile(['catalog/products']);
+        $moved = $this->tempDir . '/src/Shared/Admin/Menu/RemoveMenuItemsListener.php';
+        $this->filesystem->mkdir(\dirname($moved));
+        $this->filesystem->rename($this->listenerFilePath(), $moved);
+        $this->filesystem->dumpFile($moved, str_replace('namespace App\\Menu\\Admin;', 'namespace App\\Shared\\Admin\\Menu;', (string) file_get_contents($moved)));
+        $remove = $this->getRemoveFunction(new MenuTasks('test-app', $this->tempDir));
+
+        $remove(['sales/orders']);
+
+        static::assertFileDoesNotExist($this->listenerFilePath());
+        static::assertSame(['catalog/products', 'sales/orders'], (new PhpFile($moved))->findClassConstant('REMOVED_MENU_ITEMS'));
+        static::assertStringContainsString('namespace App\\Shared\\Admin\\Menu;', (string) file_get_contents($moved));
+    }
+
     public function testRemoveWithReplaceOverwritesExistingItems(): void
     {
         $this->createListenerFile(['catalog/products']);
