@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Fixture;
 
-use App\Entity\User\AdminUser;
 use App\Entity\User\ImportChannelAdminAwareInterface;
 use Sylius\Bundle\FixturesBundle\Fixture\AbstractFixture;
+use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
@@ -20,8 +20,8 @@ final class ImportAdminUserFixture extends AbstractFixture
     private OptionsResolver $optionsResolver;
 
     /**
-     * @param FactoryInterface<AdminUser> $adminUserFactory
-     * @param UserRepositoryInterface<AdminUser> $adminUserRepository
+     * @param FactoryInterface<AdminUserInterface> $adminUserFactory
+     * @param UserRepositoryInterface<AdminUserInterface> $adminUserRepository
      */
     public function __construct(
         #[Autowire(service: 'sylius.factory.admin_user')]
@@ -56,7 +56,7 @@ final class ImportAdminUserFixture extends AbstractFixture
                 continue;
             }
 
-            /** @var AdminUser|null $adminUser */
+            /** @var AdminUserInterface|null $adminUser */
             $adminUser = $this->adminUserRepository->findOneBy(['channelCode' => $channelCode]);
 
             if (null === $adminUser) {
@@ -64,7 +64,7 @@ final class ImportAdminUserFixture extends AbstractFixture
             }
 
             if (null === $adminUser) {
-                /** @var AdminUser $adminUser */
+                /** @var AdminUserInterface $adminUser */
                 $adminUser = $this->adminUserFactory->createNew();
             }
 

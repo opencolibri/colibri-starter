@@ -208,6 +208,13 @@ namespace of the migrations the plugin ships) and ends with `$removal->finish()`
 rolled back on every platform (a `down()` written for MySQL only), pass `rollbackWithDiff: true`. See
 `docs/commands/plugins.md` (Plugin migrations).
 
+## Code shipped into the application
+
+The shop's `src/` may be reorganized (by domain): code a package ships or generates into the application reaches its
+entities through their Sylius interface or the `sylius.model.<name>.class` parameter, never `App\Entity\…` (checked
+by `tests/Integration/AppLayoutContractTest.php`), and finds the classes it changes with `Core\Util\Entity` (by the
+Sylius model they extend) or `Core\Util\AppClass`, never by a fixed path. See `docs/contributing/monorepo.md`.
+
 ## Dev-kit
 
 `starter.yaml` (ignored by git in this repository) holds the wanted state of the local shop: `castor dev-kit:apply`

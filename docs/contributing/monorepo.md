@@ -61,6 +61,21 @@ castor monorepo:split --ref=refs/tags/v0.1.0 --push
 The remote of each package defaults to `git@github.com:{repository}.git` (`{repository}` = `opencolibri/starter-core`,
 `{name}` = `opencolibri/starter-core`, `{short}` = `core`); override it with `--remote-pattern` or the `SPLIT_REMOTE_PATTERN` environment variable.
 
+## Code shipped into the application
+
+The developer of the shop may reorganize its `src/` (by domain, say): the packages must not depend on where its
+classes live.
+
+- Reach an entity of the application through its Sylius interface (`ProductInterface::class` works with
+  `getRepository()` and in DQL) or the `sylius.model.<name>.class` parameter (`#[Autowire(param: …)]`, or
+  `parameter("…")` in a service expression), never through `App\Entity\…`: `getManagerForClass()` needs the class,
+  so pass it the parameter. `tests/Integration/AppLayoutContractTest.php` fails on any reference to an `App\Entity`
+  class the packages do not ship themselves.
+- Find the entity an installer changes with `Core\Util\Entity::extending()`, and a class a task generated and the
+  developer may have moved with `Core\Util\AppClass::find()` (by its short name) or `AppClass::containing()`.
+- Never write into a file of the application you did not create: give a generated class a name of its own
+  (`MediaLibraryMenuListener`, not `AdminMenuListener`).
+
 ## Adding a package
 
 1. Create `src/<Name>/` with `composer.json` (name `opencolibri/starter-<name>`, `OpenColibri\Starter\<Name>\` PSR-4
