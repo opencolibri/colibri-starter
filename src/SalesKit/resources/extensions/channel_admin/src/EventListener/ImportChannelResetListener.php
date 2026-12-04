@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\EventListener;
 
-use App\Entity\User\AdminUser;
 use Doctrine\ORM\EntityManagerInterface;
+use Sylius\Component\Core\Model\AdminUserInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\EventDispatcher\GenericEvent;
 
@@ -24,7 +24,7 @@ final class ImportChannelResetListener
     {
         $queryBuilder = $this->entityManager->createQueryBuilder()
             ->select('adminUser')
-            ->from(AdminUser::class, 'adminUser')
+            ->from(AdminUserInterface::class, 'adminUser')
             ->andWhere('adminUser.channelCode = :channelCode')
             ->setParameter('channelCode', (string) $event->getSubject())
         ;

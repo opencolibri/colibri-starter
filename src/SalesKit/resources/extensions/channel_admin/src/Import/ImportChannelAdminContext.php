@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Import;
 
-use App\Entity\User\AdminUser;
 use App\Entity\User\ImportChannelAdminAwareInterface;
 use App\Fixture\ImportAdminUserFixture;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;

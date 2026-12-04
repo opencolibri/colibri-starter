@@ -3,7 +3,7 @@ services:
         class: App\Repository\Product\ProductRepository
         arguments:
             - '@doctrine.orm.entity_manager'
-            - '@=service("doctrine.orm.entity_manager").getClassMetadata("App\\Entity\\Product\\Product")'
+            - '@=service("doctrine.orm.entity_manager").getClassMetadata(parameter("sylius.model.product.class"))'
             - '@App\Import\ImportChannelAdminContext'
         public: true
 
@@ -11,7 +11,7 @@ services:
         class: App\Repository\Product\ProductVariantRepository
         arguments:
             - '@doctrine.orm.entity_manager'
-            - '@=service("doctrine.orm.entity_manager").getClassMetadata("App\\Entity\\Product\\ProductVariant")'
+            - '@=service("doctrine.orm.entity_manager").getClassMetadata(parameter("sylius.model.product_variant.class"))'
             - '@App\Import\ImportChannelAdminContext'
         public: true
 
@@ -19,6 +19,6 @@ services:
         class: App\Repository\Taxonomy\TaxonRepository
         arguments:
             - '@doctrine.orm.entity_manager'
-            - '@=service("doctrine.orm.entity_manager").getClassMetadata("App\\Entity\\Taxonomy\\Taxon")'
+            - '@=service("doctrine.orm.entity_manager").getClassMetadata(parameter("sylius.model.taxon.class"))'
             - '@App\Import\ImportChannelAdminContext'
         public: true

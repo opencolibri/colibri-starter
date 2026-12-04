@@ -198,6 +198,21 @@ in the `migrations/` folder of the shop, so every environment follows.
 
   Outside a git repository, nothing proves the plugin was not deployed: it gets a migration.
 
+## Your own `src/` layout
+
+The plugins and the other packages do not expect the `src/` layout of sylius-standard: you (or an agent) can move
+your entities and classes anywhere under `src/`, for example by domain (`src/Order/Entity/Order.php`).
+
+- An installer or remover finds the entity it changes by the Sylius model it extends (`Order` is the class of `src/`
+  that extends `Sylius\Component\Core\Model\Order`), wherever it lives.
+- The code the packages copy into the shop reaches your entities through their Sylius interface (`ProductInterface`)
+  or the `sylius.model.<name>.class` parameter, never through `App\Entity\…`.
+- A class a task generates once and changes afterwards, such as the listener of
+  [`sylius:menu:remove`](admin-menu.md), is found by its name wherever you moved it.
+
+The files a package owns (the `Import*` classes of the fixtures and the sales kit, the storefront slots) are refreshed
+in place: leave them where they are.
+
 ## Your own plugins
 
 You can [register your own plugins](custom-plugins.md) with the `AsPluginInstaller` and `AsPluginRemover`
