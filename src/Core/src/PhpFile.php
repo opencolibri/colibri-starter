@@ -11,16 +11,27 @@ use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\Node\Stmt\Use_;
 use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
+use PhpParser\NodeVisitor\CloningVisitor;
 use PhpParser\NodeVisitorAbstract;
 use PhpParser\ParserFactory;
 use PhpParser\PrettyPrinter\Standard;
 
 use function Castor\fs;
 
+/**
+ * Changes a PHP file through its syntax tree. Saving keeps the formatting of the code left as it was: only the nodes
+ * added or changed are printed again.
+ */
 final class PhpFile
 {
     /** @var array<Node\Stmt> */
     private array $ast;
+
+    /** @var array<Node\Stmt> The tree as parsed, compared with $ast to print only what changed. */
+    private readonly array $originalAst;
+
+    /** @var list<\PhpParser\Token> */
+    private readonly array $tokens;
 
     public function __construct(
         private string $path,
@@ -38,14 +49,18 @@ final class PhpFile
             throw new \RuntimeException(\sprintf('Unable to parse "%s".', $this->path));
         }
 
-        $this->ast = $ast;
+        $this->originalAst = $ast;
+        $this->tokens = $parser->getTokens();
+
+        $traverser = new NodeTraverser(new CloningVisitor());
+        $this->ast = $traverser->traverse($ast);
     }
 
     public function save(): void
     {
         fs()->dumpFile(
             $this->path,
-            (new Standard())->prettyPrintFile($this->ast),
+            (new Standard())->printFormatPreserving($this->ast, $this->originalAst, $this->tokens),
         );
     }
 
