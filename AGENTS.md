@@ -1,5 +1,13 @@
 # Repository guidance
 
+## Commits and pull requests
+
+Commits and pull requests carry the human author's name only: no `Co-Authored-By` line for an AI model, no
+"Generated with" line and no session link.
+
+Write the commit subject as a conventional prefix, with an optional scope, and one sentence starting with a capital
+letter, for example `feat(themes): Add a dark scheme to Canvas` or `fix: Keep the cart after login`.
+
 ## Theme screenshots
 
 Install the theme you want to capture before running the script. From the Sylius
